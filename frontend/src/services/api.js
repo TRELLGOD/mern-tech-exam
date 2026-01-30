@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const API_URL = 'http://localhost:5000/api';
 
-// Create axios instance
+
 const apiClient = axios.create({
   baseURL: API_URL,
 });
@@ -21,7 +21,7 @@ apiClient.interceptors.request.use(
   }
 );
 
-// Auth API calls
+
 export const authAPI = {
   register: (email, password, passwordConfirm) =>
     apiClient.post('/auth/register', { email, password, passwordConfirm }),
@@ -30,7 +30,7 @@ export const authAPI = {
   getMe: () => apiClient.get('/auth/me'),
 };
 
-// Employee API calls
+
 export const employeeAPI = {
   getAll: () => apiClient.get('/employees'),
   getById: (id) => apiClient.get(`/employees/${id}`),
