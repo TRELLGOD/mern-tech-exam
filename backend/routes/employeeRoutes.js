@@ -10,7 +10,7 @@ const { protect } = require('../middleware/auth');
 
 const router = express.Router();
 
-// All employee routes require authentication
+
 router.use(protect);
 
 router.get('/', getEmployees);
